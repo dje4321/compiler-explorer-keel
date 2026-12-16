@@ -21,7 +21,22 @@ The assembly and binary object views take any file, such as a few functions on t
 execution link an executable, which needs the target's entry point (`fn main(*u64 argc, *[]*[]u8 argv) -> u8` on Linux).
 A target given in the compiler options (`-t x86_64-uefi-none`) replaces the compiler's.
 
-## Running it locally
+## Running it locally with Nix
+
+With [keel-compiler](https://github.com/dje4321/keel-compiler) checked out beside this repository (or `KEEL_SRC`
+naming it), `nix-shell` sets everything up and starts a local instance:
+
+```
+nix-shell
+```
+
+It installs CE's npm packages, builds `keel` into `.ce-local/bin`, writes `etc/config/keel.local.properties` for it
+and the shell's binutils, and starts CE at http://localhost:10240. Leaving the shell stops it. Inside it, `ce-status`,
+`ce-logs`, `ce-stop` and `ce-start` (which rebuilds `keel` first) manage the instance, and `ce-server` runs it in the
+foreground. `CE_PORT`, `CE_HOST`, `CE_LANGUAGES` and `CE_AUTOSTART=0` change the defaults; `shell.nix` describes them.
+CE runs the programs people send it, so it listens on localhost unless `CE_HOST` says otherwise.
+
+## Running it locally by hand
 
 Point the compilers at your `keel` in `etc/config/keel.local.properties`, which Git ignores:
 
