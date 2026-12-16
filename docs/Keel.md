@@ -21,6 +21,12 @@ The assembly and binary object views take any file, such as a few functions on t
 execution link an executable, which needs the target's entry point (`fn main(*u64 argc, *[]*[]u8 argv) -> u8` on Linux).
 A target given in the compiler options (`-t x86_64-uefi-none`) replaces the compiler's.
 
+## Demangling
+
+`keel demangle` is the demangler: with the Demangle filter on, `ne_u64___square___ne_u64__ne_u64` reads
+`square(u64, u64) -> u64`, `ne_Meters___ne_Meters__add___...` reads `Meters.add(...)`, and a big-endian `be_u16` reads
+`be u16`. Symbols that are not Keel's, such as `_start`, stay as they are.
+
 ## Running it locally with Nix
 
 With [keel-compiler](https://github.com/dje4321/keel-compiler) checked out beside this repository (or `KEEL_SRC`
@@ -53,6 +59,9 @@ group.keel.supportsLibraryCodeFilter=true
 group.keel.objdumper=/usr/bin/objdump
 group.keel.versionFlag=--version
 group.keel.versionRe=^keel \S+
+group.keel.demangler=/usr/local/bin/keel
+group.keel.demanglerArgs=demangle
+group.keel.demanglerType=default
 
 compiler.keel-linux.exe=/usr/local/bin/keel
 compiler.keel-linux.name=keel (x86_64-linux-none)
@@ -75,4 +84,3 @@ make dev EXTRA_ARGS="--language keel"
 
 - A compilation is one file: `#use` finds no libraries, so code that uses keel-tests' `lib/` has to bring what it needs
   along.
-- Symbols are shown as `keel` writes them (`ne_u64___square___ne_u64`); there is no demangler yet.

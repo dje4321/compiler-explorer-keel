@@ -56,6 +56,9 @@ let
     group.keel.objdumper=${binutils}/bin/objdump
     group.keel.versionFlag=--version
     group.keel.versionRe=^keel \S+
+    group.keel.demangler=${state}/bin/keel
+    group.keel.demanglerArgs=demangle
+    group.keel.demanglerType=default
 
     compiler.keel-linux.exe=${state}/bin/keel
     compiler.keel-linux.name=keel (x86_64-linux-none)
