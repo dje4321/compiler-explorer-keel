@@ -1,0 +1,9 @@
+// A whole program for x86_64-linux-none: main is its entry point, and its result is
+// the exit code. Without main, the assembly and object views still work.
+fn square(u64 num) -> u64 {
+    return num * num
+}
+
+fn main(*u64 argc, *[]*[]u8 argv) -> u8 {
+    return @to(square(@deref(argc) + 2), u8)
+}

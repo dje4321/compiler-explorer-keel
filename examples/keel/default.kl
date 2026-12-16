@@ -1,0 +1,4 @@
+// Type your code here, or load an example.
+fn square(u64 num) -> u64 {
+    return num * num
+}

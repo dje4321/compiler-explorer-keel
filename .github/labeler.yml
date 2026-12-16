@@ -270,6 +270,13 @@
           - 'lib/compilers/julia.ts'
           - 'etc/config/julia.*.properties'
 
+'lang-keel':
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'lib/compilers/keel.ts'
+          - 'etc/config/keel.*.properties'
+          - 'static/modes/keel-mode.ts'
+
 'lang-koka':
   - changed-files:
       - any-glob-to-any-file:

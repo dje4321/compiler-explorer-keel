@@ -663,6 +663,18 @@ const definitions: Record<LanguageKey, LanguageDefinition> = {
         monacoDisassembly: null,
         digitSeparator: '_',
     },
+    keel: {
+        name: 'Keel',
+        monaco: 'keel',
+        extensions: ['.kl'],
+        alias: [],
+        logoFilename: null,
+        logoFilenameDark: null,
+        formatter: null,
+        previewFilter: null,
+        monacoDisassembly: null,
+        digitSeparator: '_',
+    },
     koka: {
         name: 'Koka',
         monaco: 'koka',

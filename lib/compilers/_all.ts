@@ -108,6 +108,7 @@ export {ISPCCompiler} from './ispc.js';
 export {JaktCompiler} from './jakt.js';
 export {JavaCompiler} from './java.js';
 export {JuliaCompiler} from './julia.js';
+export {KeelCompiler} from './keel.js';
 export {KokaCompiler} from './koka.js';
 export {KotlinCompiler} from './kotlin.js';
 export {LapilaCompiler} from './lapila.js';
