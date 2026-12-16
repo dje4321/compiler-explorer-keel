@@ -11,9 +11,10 @@ Keel is compiled by `keel`, a single binary with its runtime built in. It needs 
 | ---------------- | ------------------------------- | ---------------------------------------------------- |
 | `keel-linux`     | `x86_64-linux-none`             | assembly, binary object, binary, execution           |
 | `keel-multiboot` | `x86_64-freestanding-multiboot` | assembly, binary object, binary (with `fn main()`)  |
+| `keel-bios`      | `x86_64-freestanding-bios`      | assembly, binary object (its image is a raw disk)    |
 | `keel-uefi`      | `x86_64-uefi-none`              | assembly, binary object, binary (with `fn main(...)`) |
 
-Only the Linux target executes: its programs are static executables with no C library. The other two need QEMU or UEFI
+Only the Linux target executes: its programs are static executables with no C library. The others need QEMU or UEFI
 firmware.
 
 The assembly and binary object views take any file, such as a few functions on their own: `keel asm` and
@@ -50,7 +51,7 @@ Point the compilers at your `keel` in `etc/config/keel.local.properties`, which 
 compilers=&keel
 defaultCompiler=keel-linux
 
-group.keel.compilers=keel-linux:keel-multiboot:keel-uefi
+group.keel.compilers=keel-linux:keel-multiboot:keel-bios:keel-uefi
 group.keel.compilerType=keel
 group.keel.instructionSet=amd64
 group.keel.supportsBinary=true
@@ -70,7 +71,7 @@ compiler.keel-linux.supportsExecute=true
 # compiler.keel-linux.binutils=/opt/binutils/bin
 ```
 
-and likewise for `keel-multiboot` and `keel-uefi`. `compiler.<id>.binutils` names the directory of `as`, `ld` and
+and likewise for `keel-multiboot`, `keel-bios` and `keel-uefi`. `compiler.<id>.binutils` names the directory of `as`, `ld` and
 `objcopy` when they are not on the `PATH` CE runs `keel` with. The UEFI target needs a `ld` that can write PE images
 (`i386pep`), such as binutils built with all targets.
 

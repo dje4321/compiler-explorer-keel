@@ -44,7 +44,7 @@ let
     compilers=&keel
     defaultCompiler=keel-linux
 
-    group.keel.compilers=keel-linux:keel-multiboot:keel-uefi
+    group.keel.compilers=keel-linux:keel-multiboot:keel-bios:keel-uefi
     group.keel.groupName=Keel
     group.keel.compilerType=keel
     group.keel.baseName=keel
@@ -70,6 +70,12 @@ let
     compiler.keel-multiboot.name=keel (x86_64-freestanding-multiboot)
     compiler.keel-multiboot.target=x86_64-freestanding-multiboot
     compiler.keel-multiboot.binutils=${binutils}/bin
+
+    compiler.keel-bios.exe=${state}/bin/keel
+    compiler.keel-bios.name=keel (x86_64-freestanding-bios)
+    compiler.keel-bios.target=x86_64-freestanding-bios
+    compiler.keel-bios.binutils=${binutils}/bin
+    compiler.keel-bios.supportsBinary=false
 
     compiler.keel-uefi.exe=${state}/bin/keel
     compiler.keel-uefi.name=keel (x86_64-uefi-none)
