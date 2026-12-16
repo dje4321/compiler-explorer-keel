@@ -10,7 +10,7 @@ Keel is compiled by `keel`, a single binary with its runtime built in. It needs 
 | Compiler         | Target                          | Views                                                |
 | ---------------- | ------------------------------- | ---------------------------------------------------- |
 | `keel-linux`     | `x86_64-linux-none`             | assembly, binary object, binary, execution           |
-| `keel-multiboot` | `x86_64-freestanding-multiboot` | assembly, binary object, binary (with `fn entry()`)  |
+| `keel-multiboot` | `x86_64-freestanding-multiboot` | assembly, binary object, binary (with `fn main()`)  |
 | `keel-uefi`      | `x86_64-uefi-none`              | assembly, binary object, binary (with `fn main(...)`) |
 
 Only the Linux target executes: its programs are static executables with no C library. The other two need QEMU or UEFI
