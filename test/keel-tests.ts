@@ -22,9 +22,13 @@
 // ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 // POSSIBILITY OF SUCH DAMAGE.
 
+import fs from 'node:fs';
+import path from 'node:path';
+
 import {describe, expect, it} from 'vitest';
 
-import {KeelCompiler} from '../lib/compilers/keel.js';
+import {KeelCompiler, keelDataSources} from '../lib/compilers/keel.js';
+import {AsmParser} from '../lib/parsers/asm-parser.js';
 import type {CompilerInfo} from '../types/compiler.interfaces.js';
 import {makeCompilationEnvironment, makeFakeCompilerInfo, makeFakeParseFiltersAndOutputOptions} from './utils.js';
 
@@ -136,5 +140,26 @@ describe('KeelCompiler', () => {
             ['/lib/libx.a'],
         );
         expect(args).toEqual(['build', '-o', 'output.s', '--soft-float', '/tmp/example.kl']);
+    });
+});
+
+describe('Keel assembly with the library filter', () => {
+    // keel asm -g of example.kl, which prints a string of its own and calls greet() from
+    // greet.kl, a #use'd file with a string and a global of its own. With -g, keel marks
+    // each constant's and global's label with `# keel .loc`, naming the function that
+    // uses it or the global's declaration; KeelCompiler.processAsm makes those .loc.
+    const fixture = keelDataSources(fs.readFileSync(path.join(import.meta.dirname, 'keel', 'library-data.s'), 'utf8'));
+    const filters = {libraryCode: true, directives: true, labels: true, commentOnly: true};
+    const text = new AsmParser().process(fixture, filters).asm.map(line => line.text);
+
+    it("keeps the user's code and data", () => {
+        expect(text).toContain('main:');
+        expect(text).toContain('.Lstr1:');
+    });
+
+    it('hides library functions and the data only they use', () => {
+        expect(text.some(line => line?.startsWith('void___greet___void:'))).toBe(false);
+        expect(text).not.toContain('.Lstr3:');
+        expect(text.some(line => line?.includes('global_a2_ne_u8___mark'))).toBe(false);
     });
 });

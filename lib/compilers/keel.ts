@@ -31,6 +31,17 @@ import {CompilationEnvironment} from '../compilation-env.js';
 // compiler.<id>.target.
 const DEFAULT_TARGET = 'x86_64-linux-none';
 
+// With -g, keel marks each constant and global it writes with the source line of the
+// function that uses it, or of its declaration: a comment, `# keel .loc FILE LINE COLUMN`,
+// right after the label, as GAS would warn of a .loc with no instruction after it. As a
+// .loc, the parser files the data with its function, and the library filter hides data
+// only library code uses, label and all.
+const dataSource = /^(\s*)# keel (\.loc\s.*)$/gm;
+
+export function keelDataSources(asm: string): string {
+    return asm.replace(dataSource, '$1$2');
+}
+
 // keel's command line is `keel COMMAND [flags] FILE`: `asm` prints the assembly of the
 // file's functions and what they use, `build` links an executable, and `build
 // --compile-only` writes an object file. Neither asm nor an object file needs an entry
@@ -48,6 +59,11 @@ export class KeelCompiler extends BaseCompiler {
         this.target = this.compilerProps<string>(`compiler.${this.compiler.id}.target`) || DEFAULT_TARGET;
         // Where as, ld and objcopy are when they are not on PATH: only build runs them.
         this.binutils = this.compilerProps<string>(`compiler.${this.compiler.id}.binutils`) || undefined;
+    }
+
+    override async processAsm(result, filters: ParseFiltersAndOutputOptions, options: string[]) {
+        if (typeof result.asm === 'string') result.asm = keelDataSources(result.asm);
+        return super.processAsm(result, filters, options);
     }
 
     static namesTarget(userOptions: string[] = []): boolean {
