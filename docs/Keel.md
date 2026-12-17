@@ -7,11 +7,11 @@ Keel is compiled by `keel`, a single binary with its runtime built in. It needs 
 
 `etc/config/keel.defaults.properties` defines one compiler per target triple, as `keel` always needs one:
 
-| Compiler         | Target                          | Views                                                |
-| ---------------- | ------------------------------- | ---------------------------------------------------- |
-| `keel-linux`     | `x86_64-linux-none`             | assembly, binary object, binary, execution           |
-| `keel-multiboot` | `x86_64-freestanding-multiboot` | assembly, binary object, binary (with `fn main()`)  |
-| `keel-bios`      | `x86_64-freestanding-bios`      | assembly, binary object (its image is a raw disk)    |
+| Compiler         | Target                          | Views                                                 |
+| ---------------- | ------------------------------- | ----------------------------------------------------- |
+| `keel-linux`     | `x86_64-linux-none`             | assembly, binary object, binary, execution            |
+| `keel-multiboot` | `x86_64-freestanding-multiboot` | assembly, binary object, binary (with `fn main()`)    |
+| `keel-bios`      | `x86_64-freestanding-bios`      | assembly, binary object (its image is a raw disk)     |
 | `keel-uefi`      | `x86_64-uefi-none`              | assembly, binary object, binary (with `fn main(...)`) |
 
 Only the Linux target executes: its programs are static executables with no C library. The others need QEMU or UEFI
@@ -83,5 +83,5 @@ make dev EXTRA_ARGS="--language keel"
 
 ## Limitations
 
-- A compilation is one file: `#use` finds no libraries, so code that uses keel-tests' `lib/` has to bring what it needs
-  along.
+- A compilation is one file and the standard library: `#use std/print` and the rest work, as the library is built into
+  `keel`; other `#use`s find nothing.
